@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - develop
-      - releace
-      - main
 
   pull_request:
     types: [opened, synchronize, reopened]
@@ -17,7 +15,7 @@ permissions:
 
 jobs:
   sonarqube:
-    name: SonarQube Analysis
+    name: SonarQube
     runs-on: ubuntu-latest
 
     steps:
@@ -26,14 +24,14 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: SonarQube Cloud Scan
-        uses: SonarSource/sonarqube-scan-action@v6
+      - name: Cache SonarQube packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        with:
-          args: >
-            -Dsonar.organization=yael22300089
-            -Dsonar.projectKey=Yael22300089_CarniExpress-front
-            -Dsonar.sources=src
-            -Dsonar.sourceEncoding=UTF-8
-            -Dsonar.exclusions=**/node_modules/**,**/dist/**
