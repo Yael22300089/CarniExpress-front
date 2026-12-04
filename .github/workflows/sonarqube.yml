@@ -4,10 +4,8 @@ on:
   push:
     branches:
       - develop
-
   pull_request:
     types: [opened, synchronize, reopened]
-
   workflow_dispatch:
 
 jobs:
@@ -33,7 +31,7 @@ jobs:
           restore-keys: ${{ runner.os }}-sonar
 
       - name: SonarQube Authentication
-        uses: SonarSource/sonarqube-auth-action@v1.2
+        uses: SonarSource/sonarqube-auth-action@SHA_COMPLETO
         id: auth
 
       - name: SonarQube Scan
